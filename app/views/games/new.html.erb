@@ -1,0 +1,29 @@
+<div class="container">
+  <h1>🎮 Grille de Lettres Aléatoire</h1>
+
+  <div class="grille">
+    <% @grille.each do |lettre| %>
+      <div class="lettre-box" data-lettre="<%= lettre %>">
+        <%= lettre %>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="formulaire-section">
+    <form action="/score" method="post" data-turbo="false">
+      <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+      <input id="grille" name="grille" type="hidden" value="<%= @grille.join %>" />
+
+      <label for="reponse">Votre réponse :</label>
+      <input
+        name ="answer"
+        type="text"
+        id="reponse"
+        placeholder="Tapez votre réponse ici ou cliquez sur les lettres..."
+      >
+      <button onclick="validerReponse()" class="btn-valider">Valider</button>
+    </form>
+  </div>
+
+  <div id="resultat"></div>
+</div>
